@@ -1,0 +1,185 @@
+/* ===== Reset & Base ===== */
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    box-sizing: border-box;
+}
+body{
+    background-color: #222;
+    transition: background 0.8s ease;
+}
+
+/* ===== Card ===== */
+.card{
+    width:90%;
+    max-width: 470px;
+    color:#fff;
+    margin: 100px auto 0;
+    border-radius: 20px;
+    padding:40px 35px;
+    text-align: center;
+    transition: background 0.8s ease;
+    position: relative;
+    overflow: hidden;
+    background: #333; /* neutral start */
+}
+
+/* ===== Search ===== */
+.search{
+    width: 100%;
+    display:flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.search input{
+    border: 0;
+    outline:0;
+    background: #ebfffc;
+    color:#555;
+    padding: 10px 25px;
+    height:60px;
+    border-radius:30px;
+    flex: 1;
+    margin-right: 10px;
+}
+.search button{
+    border: 0;
+    outline:0;
+    background:#ebfffc;
+    border-radius:50%;
+    width:60px;
+    height:60px;
+    cursor:pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.search button img{
+    width: 20px;
+}
+.search input:focus{
+    outline: 2px solid #00feba;
+}
+.search button:hover{
+    transform: scale(1.1);
+    transition: 0.3s;
+}
+
+/* ===== Weather Display ===== */
+.weather{
+    margin-top: 30px;
+    display: none; /* hidden initially */
+    position: relative;
+}
+.weather-animation{
+    position: absolute;
+    top:0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.9;
+}
+.weather-icon{
+    width: 170px;
+    margin-top: 20px;
+    position: relative;
+    z-index: 2;
+}
+.weather h1{
+    font-size: 80px;
+    font-weight: 500;
+    position: relative;
+    z-index: 2;
+}
+.weather h2{
+    font-size: 45px;
+    font-weight: 400;
+    margin: -10px 0;
+    position: relative;
+    z-index: 2;
+}
+.details{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 0 20px;
+    margin-top: 50px;
+    position: relative;
+    z-index: 2;
+}
+.col{
+    display: flex;
+    align-items: center;
+    text-align: left;
+}
+.col img{
+    width:40px;
+    margin-right: 10px;
+}
+.humidity-value, .wind-value{
+    font-size: 28px;
+    margin-top: -6px;
+}
+
+/* ===== Error Message ===== */
+.error{
+    color: #ff4b5c;
+    text-align:center;
+    margin-top: 15px;
+    font-size: 14px;
+    display:none;
+}
+
+/* ===== Animations ===== */
+@keyframes rainDrop {0% {transform: translateY(-20px); opacity:0;} 50% {opacity:1;} 100% {transform: translateY(250px); opacity:0;}}
+@keyframes snowDrop {0% {transform: translateY(-10px) rotate(0deg); opacity:0;} 50% {opacity:1;} 100% {transform: translateY(250px) rotate(360deg); opacity:0;}}
+@keyframes cloudMove {0% {left:-70px;} 100% {left:100%;}}
+@keyframes sunRays {0% {transform: rotate(0deg);} 100% {transform: rotate(360deg);} }
+@keyframes windMove {0% {transform: translateX(0);} 100% {transform: translateX(30px);}}
+
+/* ===== Animated Elements ===== */
+.rain, .snow, .cloud, .sun-ray, .wind-line{
+    position: absolute;
+}
+.rain{
+    width: 2px;
+    height: 15px;
+    background: #fff;
+    opacity: 0.8;
+    animation: rainDrop 1s linear infinite;
+}
+.snow{
+    width: 4px;
+    height: 4px;
+    border-radius:50%;
+    background: #fff;
+    opacity:0.8;
+    animation: snowDrop 3s linear infinite;
+}
+.cloud{
+    width: 60px;
+    height: 40px;
+    background: rgba(255,255,255,0.6);
+    border-radius: 50%;
+    top: 20px;
+    animation: cloudMove 20s linear infinite;
+}
+.sun-ray{
+    width:2px;
+    height:40px;
+    background: #ffd700;
+    top: 50%;
+    left:50%;
+    transform-origin: bottom center;
+    animation: sunRays 5s linear infinite;
+    opacity:0.7;
+}
+.wind-line{
+    width:2px;
+    height:30px;
+    background: rgba(255,255,255,0.5);
+    animation: windMove 0.5s linear infinite alternate;
+}
